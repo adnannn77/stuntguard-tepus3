@@ -249,15 +249,51 @@ function hapusBalita(id) {
   bukaModalKonfirmasiHapus(id, nama);
 }
 
+function validasiFormSkrining() {
+  const elNama = document.getElementById("in-nama-balita");
+  const elTinggi = document.getElementById("in-tinggi");
+  const elBerat = document.getElementById("in-berat");
+  const elLila = document.getElementById("in-lila");
+
+  const nama = elNama ? elNama.value.trim() : "";
+  if (!nama) {
+    tampilkanToast("Nama Balita Belum Diisi", "Silakan masukkan nama lengkap balita sebelum melanjutkan.", "peringatan");
+    if (elNama) elNama.focus();
+    return false;
+  }
+
+  const tinggiVal = elTinggi ? elTinggi.value.trim() : "";
+  const tinggi = parseFloat(tinggiVal);
+  if (!tinggiVal || isNaN(tinggi) || tinggi <= 0) {
+    tampilkanToast("Tinggi Badan Belum Diisi", "Silakan masukkan hasil pengukuran tinggi badan balita (cm).", "peringatan");
+    if (elTinggi) elTinggi.focus();
+    return false;
+  }
+
+  const beratVal = elBerat ? elBerat.value.trim() : "";
+  const berat = parseFloat(beratVal);
+  if (!beratVal || isNaN(berat) || berat <= 0) {
+    tampilkanToast("Berat Badan Belum Diisi", "Silakan masukkan hasil penimbangan berat badan balita (kg).", "peringatan");
+    if (elBerat) elBerat.focus();
+    return false;
+  }
+
+  const lilaVal = elLila ? elLila.value.trim() : "";
+  const lila = parseFloat(lilaVal);
+  if (!lilaVal || isNaN(lila) || lila <= 0) {
+    tampilkanToast("Lingkar Lengan (LiLA) Belum Diisi", "Silakan masukkan hasil pengukuran lingkar lengan atas balita (cm).", "peringatan");
+    if (elLila) elLila.focus();
+    return false;
+  }
+
+  return true;
+}
+
 async function tombolPeriksaDiklik() {
+  if (!validasiFormSkrining()) return;
+
   const elNama = document.getElementById("in-nama-balita");
   const nama = elNama ? elNama.value.trim() : "";
-
-  if (!nama) {
-    tampilkanToast("Nama Balita Belum Diisi", "Silakan masukkan nama lengkap balita sebelum memeriksa status gizi.", "peringatan");
-    if (elNama) elNama.focus();
-    return;
-  }
 
   isCertificateRevealed = true;
   const placeholder = document.getElementById("placeholder-skrining");
@@ -299,13 +335,22 @@ async function eksekusiPrediksiLive() {
 
   if (!elUsia || !elTinggi || !elBerat || !elLila) return null;
 
+  const tinggiVal = elTinggi.value.trim();
+  const beratVal = elBerat.value.trim();
+  const lilaVal = elLila.value.trim();
+
+  const tinggi = parseFloat(tinggiVal);
+  const berat = parseFloat(beratVal);
+  const lila = parseFloat(lilaVal);
+
+  if (!tinggiVal || isNaN(tinggi) || tinggi <= 0 || !beratVal || isNaN(berat) || berat <= 0 || !lilaVal || isNaN(lila) || lila <= 0) {
+    return null;
+  }
+
   const nama = elNama ? (elNama.value.trim() || "Balita Posyandu") : "Balita Posyandu";
   const ibu = elIbu ? (elIbu.value.trim() || "-") : "-";
   const rt = elRT ? elRT.value : "RT 02";
   const usia = parseInt(elUsia.value, 10) || 0;
-  const tinggi = parseFloat(elTinggi.value) || 0;
-  const berat = parseFloat(elBerat.value) || 0;
-  const lila = parseFloat(elLila.value) || 0;
   const sumberAir = elAir ? elAir.value : "Sumur Karst Kapur";
   const bblr = elBblr ? elBblr.checked : false;
   const asi = elAsi ? elAsi.checked : true;
@@ -419,16 +464,12 @@ async function eksekusiPrediksiLive() {
 }
 
 async function simpanHasilKeRekap() {
+  if (!validasiFormSkrining()) return;
+
   const elNama = document.getElementById("in-nama-balita");
   const elIbu = document.getElementById("in-nama-ibu");
   const nama = elNama ? elNama.value.trim() : "";
   const ibu = elIbu ? (elIbu.value.trim() || "-") : "-";
-
-  if (!nama) {
-    tampilkanToast("Nama Balita Kosong", "Silakan masukkan nama lengkap balita sebelum menyimpan data ke rekam medis.", "peringatan");
-    if (elNama) elNama.focus();
-    return;
-  }
 
   isCertificateRevealed = true;
   const placeholder = document.getElementById("placeholder-skrining");
@@ -440,6 +481,7 @@ async function simpanHasilKeRekap() {
   }
 
   const currentResult = await eksekusiPrediksiLive();
+  if (!currentResult) return;
   currentResult.nama_balita = nama;
   currentResult.nama_ibu = ibu;
 
@@ -498,9 +540,9 @@ function resetFormSkrining() {
   setGender("L");
   syncUsia(24);
 
-  if (elTinggi) elTinggi.value = "88.0";
-  if (elBerat) elBerat.value = "12.0";
-  if (elLila) elLila.value = "14.5";
+  if (elTinggi) elTinggi.value = "";
+  if (elBerat) elBerat.value = "";
+  if (elLila) elLila.value = "";
   if (elAir) elAir.value = "PAM Desa";
 
   if (elBblr) elBblr.checked = false;

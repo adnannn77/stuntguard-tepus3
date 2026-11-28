@@ -7,14 +7,12 @@
   <meta name="description" content="Layanan Deteksi Dini Stunting & Antropometri Balita Posyandu Padukuhan Tepus 3. Standar Permenkes No. 2/2020 & WHO Child Growth Standards.">
   <meta name="author" content="Kelompok 39 Tim 1 KKNT UDB 2026">
 
-  <!-- Favicon & Touch Icons -->
   <link rel="icon" type="image/x-icon" href="favicon.ico?v=4">
   <link rel="icon" type="image/png" sizes="32x32" href="favicon-32x32.png?v=4">
   <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
   <meta name="theme-color" content="#163930">
 
-  <!-- Open Graph / WhatsApp Preview -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://stuntguard-tepus3.vercel.app/">
   <meta property="og:title" content="STUNT-GUARD TEPUS 3 — Deteksi Dini Stunting Balita">
@@ -23,7 +21,6 @@
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
 
-  <!-- Twitter Card -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="STUNT-GUARD TEPUS 3 — Skrining Posyandu Digital">
   <meta name="twitter:description" content="Layanan Deteksi Dini Stunting Standar Kemenkes RI & WHO Anthro.">
@@ -33,10 +30,8 @@
 </head>
 <body>
 
-<!-- STICKY TOP HEALTHCARE HEADER -->
 <header id="main-header" class="header-utama">
   <div class="wadah-header">
-    <!-- Brand Logo Deep Forest Pine -->
     <div class="merek" onclick="gantiTab('beranda')">
       <div class="emblem-logo">
         <svg viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -55,7 +50,6 @@
       </div>
     </div>
 
-    <!-- Center Navigation Links -->
     <nav class="nav-tengah">
       <button id="btn-beranda" class="nav-link aktif" onclick="gantiTab('beranda')">Beranda</button>
       <button id="btn-skrining" class="nav-link" onclick="gantiTab('skrining')">Layanan Skrining</button>
@@ -65,7 +59,6 @@
       <button id="btn-kontak" class="nav-link" onclick="gantiTab('kontak')">Kontak</button>
     </nav>
 
-    <!-- Right Pill CTA Button -->
     <div class="nav-cta">
       <button id="btn-cta-skrining" class="tombol-pill pine" onclick="gantiTab('skrining')">🩺 Mulai Skrining</button>
     </div>
@@ -73,15 +66,12 @@
 </header>
 
 <div class="kerangka">
-  <!-- Status Koneksi Sistem (Subtle Warm Pill) -->
   <div id="badge-koneksi-api" class="badge-status-koneksi">
     <span class="dot-status-live"></span>
     <span id="teks-status-koneksi">Layanan Posyandu Aktif &bull; Terhubung Basis Data & Standar Baku WHO Anthro</span>
   </div>
 
-  <!-- ================= TAB 1: BERANDA (IMAGE 4 STYLE) ================= -->
   <main id="tab-beranda" class="halaman-tab aktif">
-    <!-- BLOCK 1: Hero Section (Warm Sand Cream Block with Arched Photo) -->
     <section class="hero-block-cream">
       <div class="hero-konten-kiri">
         <span class="tag-kategori-pine">Pencegahan Stunting & Pemantauan 1000 HPK</span>
@@ -104,7 +94,6 @@
         </div>
       </div>
 
-      <!-- Sisi Kanan: Foto Pegawai Posyandu & Balita dengan Arched Frame Image 4 -->
       <div class="frame-visual-arch">
         <div class="gambar-arch-kontainer">
           <img src="assets/hero-posyandu.jpg" alt="Pemeriksaan Kesehatan dan Antropometri Balita Posyandu Tepus 3" onerror="this.src='https://images.unsplash.com/photo-1576765608535-5f04d1e3f289?auto=format&fit=crop&w=700&q=80'">
@@ -116,7 +105,6 @@
       </div>
     </section>
 
-    <!-- BLOCK 2: Deep Forest Green Block (Empat Pilar Pemantauan - Image 4 Middle Block) -->
     <section class="seksi-deep-pine">
       <div class="pine-header-grup">
         <span class="pine-tag">STANDARISASI PELAYANAN POSYANDU</span>
@@ -126,9 +114,7 @@
         </p>
       </div>
 
-      <!-- 4 Cream Cards with Circular Arrow Button (Persis Style Gambar 4) -->
       <div class="grid-kartu-pine-4">
-        <!-- Card 1 -->
         <div class="kartu-krem-pine" onclick="gantiTab('skrining')">
           <div class="kartu-krem-top">
             <div class="ikon-lingkar-pine">📏</div>
@@ -138,7 +124,6 @@
           <p>Kalkulasi standar deviasi tinggi badan menurut umur balita terhadap baku WHO Anthro untuk mendeteksi stunting secara presisi.</p>
         </div>
 
-        <!-- Card 2 -->
         <div class="kartu-krem-pine" onclick="gantiTab('skrining')">
           <div class="kartu-krem-top">
             <div class="ikon-lingkar-pine">🎗️</div>
@@ -148,7 +133,6 @@
           <p>Skrining lingkar lengan atas berkala (hijau/kuning/merah) guna mendeteksi dini risiko malnutrisi akut dan wasting pada balita.</p>
         </div>
 
-        <!-- Card 3 -->
         <div class="kartu-krem-pine" onclick="gantiTab('pmt')">
           <div class="kartu-krem-top">
             <div class="ikon-lingkar-pine">🍲</div>
@@ -158,7 +142,6 @@
           <p>Formulasi makanan tambahan padat kalori & kaya protein hewani berbasis pangan lokal (singkong, kelor, dan ikan laut Tepus).</p>
         </div>
 
-        <!-- Card 4 -->
         <div class="kartu-krem-pine" onclick="gantiTab('profil')">
           <div class="kartu-krem-top">
             <div class="ikon-lingkar-pine">🏥</div>
@@ -170,7 +153,6 @@
       </div>
     </section>
 
-    <!-- BLOCK 3: Calming Ice Blue Block (Ajakan Pemeriksaan Rutin - Image 4 Bottom Block) -->
     <section class="seksi-ice-blue">
       <div>
         <span class="tag-ice-blue">PANDUAN ORANG TUA & KADER</span>
@@ -189,7 +171,6 @@
         <button class="tombol-pill pine" onclick="gantiTab('skrining')">Buka Formulir Skrining Sekarang &rarr;</button>
       </div>
 
-      <!-- Sisi Kanan: Foto Ibu & Balita Bulat/Oval -->
       <div class="frame-oval-horizontal">
         <div class="gambar-oval-lingkar">
           <img src="assets/mom-baby.jpg" alt="Ibu dan Balita Sehat Tersenyum" onerror="this.src='https://images.unsplash.com/photo-1544126592-807ade215a0b?auto=format&fit=crop&w=700&q=80'">
@@ -198,17 +179,14 @@
     </section>
   </main>
 
-  <!-- ================= TAB 2: MODUL SKRINING BALITA ================= -->
   <main id="tab-skrining" class="halaman-tab">
     <div class="tata-skrining-grid">
-      <!-- SISI KIRI: FORMULIR PEMERIKSAAN -->
       <div class="kartu-form-pine">
         <div class="header-form-teks">
           <h3>Formulir Pemeriksaan Balita</h3>
           <p>Masukkan data pengukuran posyandu secara teliti untuk mendapatkan analisis status gizi dan rekomendasi klinis anak.</p>
         </div>
 
-        <!-- 1. Identitas Anak & Orang Tua -->
         <div class="seksi-form-langkah">
           <div class="langkah-label-judul">1. Identitas Anak & Keluarga</div>
           <div class="grup-form">
@@ -233,7 +211,6 @@
           </div>
         </div>
 
-        <!-- 2. Parameter Antropometri -->
         <div class="seksi-form-langkah">
           <div class="langkah-label-judul">2. Pengukuran Antropometri</div>
           <div class="grup-form">
@@ -279,7 +256,6 @@
           </div>
         </div>
 
-        <!-- 3. Faktor Perinatal & Sanitasi -->
         <div class="seksi-form-langkah">
           <div class="langkah-label-judul">3. Pola Asuh & Sanitasi</div>
           <div class="kotak-centang-grup">
@@ -305,9 +281,7 @@
         </div>
       </div>
 
-      <!-- SISI KANAN: SERTIFIKAT HASIL EVALUASI KLINIS -->
       <div class="area-sertifikat-skrining">
-        <!-- Placeholder State Sebelum Diperiksa -->
         <div id="placeholder-skrining" class="kartu-placeholder-skrining">
           <div class="ikon-placeholder-medis">
             <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -324,7 +298,6 @@
           </p>
         </div>
 
-        <!-- Kartu Sertifikat Medis (Muncul Setelah Klik Tombol) -->
         <div class="kartu-sertifikat-medis" id="lembar-laporan-cetak" style="display: none;">
           <div class="sertifikat-header">
             <div class="sertifikat-instansi">
@@ -336,7 +309,6 @@
             </div>
           </div>
 
-          <!-- Grid 3 Metrik Pertumbuhan -->
           <div class="grid-tiga-metrik">
             <div class="kartu-metrik-box">
               <span class="metrik-label">Indeks Z-Score TB/U</span>
@@ -355,7 +327,6 @@
             </div>
           </div>
 
-          <!-- Analisis Narasi Klinis -->
           <div class="kotak-narasi-klinis">
             <div class="judul-kotak-narasi">Analisis Tumbuh Kembang:</div>
             <p id="res-interpretasi" class="teks-narasi-klinis">
@@ -364,7 +335,6 @@
             </p>
           </div>
 
-          <!-- Rekomendasi Asuhan Posyandu -->
           <div class="kotak-asuhan-posyandu">
             <div class="judul-asuhan">Rencana Asuhan & Pemantauan Posyandu:</div>
             <ul id="list-rekomendasi" class="daftar-asuhan-list">
@@ -373,7 +343,6 @@
             </ul>
           </div>
 
-          <!-- Tombol Cetak / PDF -->
           <div class="no-print" style="margin-top:1.25rem;">
             <button class="tombol-pill outline-pine" style="width:100%;" onclick="cetakLembarHasil()">🖨️ Cetak / Unduh Lembar Hasil Skrining</button>
           </div>
@@ -382,7 +351,6 @@
     </div>
   </main>
 
-  <!-- ================= TAB 3: DATA POSYANDU & REKAPITULASI ================= -->
   <main id="tab-rekap" class="halaman-tab">
     <div class="header-bagian-modul">
       <div>
@@ -392,7 +360,6 @@
       <button class="tombol-pill outline-pine" onclick="eksporCSV()">📥 Ekspor Laporan Bulanan (CSV)</button>
     </div>
 
-    <!-- 4 Kartu KPI Ringkasan -->
     <div class="grid-kpi-4">
       <div class="kartu-kpi-pine">
         <div class="kpi-judul-teks">Total Balita Terdaftar</div>
@@ -416,7 +383,6 @@
       </div>
     </div>
 
-    <!-- Filter & Tabel Data Balita -->
     <div style="background:#ffffff; border:1px solid var(--border-cream); border-radius:var(--radius-xl); padding:1.75rem; margin-bottom:2rem; box-shadow:var(--shadow-card);">
       <div class="toolbar-tabel-pine">
         <div class="grup-filter-kiri">
@@ -456,25 +422,21 @@
             </tr>
           </thead>
           <tbody id="tbody-balita">
-            <!-- Diisi secara dinamis oleh app.js -->
           </tbody>
         </table>
       </div>
     </div>
 
-    <!-- Grafik Distribusi Per RT -->
     <div style="background:#ffffff; border:1px solid var(--border-cream); border-radius:var(--radius-xl); padding:2rem; box-shadow:var(--shadow-card);">
       <h3 style="font-size:1.25rem; font-weight:800; color:var(--pine-deep); margin:0 0 0.4rem;">Distribusi Status Gizi Balita per RT Padukuhan Tepus 3</h3>
       <p style="font-size:0.88rem; color:var(--text-muted); margin-bottom:1.5rem;">
         Proporsi balita berstatus Normal (Hijau), Waspada Faltering (Kuning/Oranye), dan Prioritas Rujukan (Merah) di setiap RT.
       </p>
       <div id="wadah-chart-rt">
-        <!-- Diisi secara dinamis oleh app.js -->
       </div>
     </div>
   </main>
 
-  <!-- ================= TAB 4: PANDUAN GIZI PMT PANGAN LOKAL ================= -->
   <main id="tab-pmt" class="halaman-tab">
     <div class="header-bagian-modul">
       <div>
@@ -486,7 +448,6 @@
     </div>
 
     <div class="grid-resep-3">
-      <!-- Resep 1 -->
       <div class="kartu-resep-pine">
         <div class="tag-kategori-resep">Menu 1 &bull; Sumber Energi & Zat Besi</div>
         <h3>Puree Singkong Kelor & Telur Ayam</h3>
@@ -507,7 +468,6 @@
         </div>
       </div>
 
-      <!-- Resep 2 -->
       <div class="kartu-resep-pine">
         <div class="tag-kategori-resep">Menu 2 &bull; Protein Tinggi Pesisir</div>
         <h3>Nugget Ikan Laut Sayur Tepus</h3>
@@ -528,7 +488,6 @@
         </div>
       </div>
 
-      <!-- Resep 3 -->
       <div class="kartu-resep-pine">
         <div class="tag-kategori-resep">Menu 3 &bull; Kudapan Padat Kalori</div>
         <h3>Puding Jagung Manis Santan Kelapa</h3>
@@ -551,14 +510,12 @@
     </div>
   </main>
 
-  <!-- ================= TAB 5: PROFIL (IMAGE 2 STYLE) ================= -->
   <main id="tab-profil" class="halaman-tab">
     <div class="profil-header-wrap">
       <h2>Profil</h2>
       <p>Mengenal lebih jauh STUNT-GUARD Tepus 3</p>
     </div>
 
-    <!-- Big Banner Card: "Apa itu STUNT-GUARD Tepus 3?" (Image 2 Banner Style) -->
     <div class="banner-apa-itu-stuntguard">
       <h3>Apa itu STUNT-GUARD Tepus 3?</h3>
       <p>
@@ -569,25 +526,20 @@
       </p>
     </div>
 
-    <!-- Section: Our Founders / Team Members (Image 2 Cursive Accent) -->
     <div class="seksi-founders-wrap">
       <h3 class="founders-script-title">Tim Pengembang & Kolaborasi Interprofesional</h3>
       <p class="founders-sub-title">
         Kolaborasi multidisiplin mahasiswa rumpun Teknologi Informasi dan Ilmu Kesehatan Universitas Duta Bangsa Surakarta (Kelompok 39 Tim 1):
       </p>
 
-      <!-- 8 Avatar Cards Grid (Image 2 Style) -->
       <div class="grid-founders-avatars">
-        <!-- 1. Ahmadi Adnan -->
         <div class="kartu-founder-single">
           <div class="avatar-halo-circle">
             <svg viewBox="0 0 100 100" fill="none">
               <circle cx="50" cy="50" r="50" fill="#e8f0ec" />
-              <!-- Stylized avatar figure -->
               <path d="M20 95C20 72 32 60 50 60C68 60 80 72 80 95H20Z" fill="#163930" />
               <circle cx="50" cy="38" r="18" fill="#f0c8b2" />
               <path d="M32 35C32 20 40 18 50 18C60 18 68 20 68 35C68 38 60 42 50 42C40 42 32 38 32 35Z" fill="#25211e" />
-              <!-- Glasses -->
               <circle cx="43" cy="38" r="5" stroke="#163930" stroke-width="2" />
               <circle cx="57" cy="38" r="5" stroke="#163930" stroke-width="2" />
               <line x1="48" y1="38" x2="52" y2="38" stroke="#163930" stroke-width="2" />
@@ -599,7 +551,6 @@
           <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.4rem;">S1 Teknik Informatika</p>
         </div>
 
-        <!-- 2. David Valentino Iskandar -->
         <div class="kartu-founder-single">
           <div class="avatar-halo-circle">
             <svg viewBox="0 0 100 100" fill="none">
@@ -615,14 +566,12 @@
           <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.4rem;">D4 Teknologi Laboratorium Medis</p>
         </div>
 
-        <!-- 3. Salfina Etisia Syaharani -->
         <div class="kartu-founder-single">
           <div class="avatar-halo-circle">
             <svg viewBox="0 0 100 100" fill="none">
               <circle cx="50" cy="50" r="50" fill="#f5ebe6" />
               <path d="M20 95C20 72 32 60 50 60C68 60 80 72 80 95H20Z" fill="#758c82" />
               <circle cx="50" cy="40" r="18" fill="#f7cfb8" />
-              <!-- Hijab -->
               <path d="M30 40C30 20 40 18 50 18C60 18 70 20 70 40C70 60 62 62 50 62C38 62 30 60 30 40Z" fill="#4a5e55" />
               <ellipse cx="50" cy="42" rx="10" ry="12" fill="#f7cfb8" />
             </svg>
@@ -633,7 +582,6 @@
           <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.4rem;">S1 Farmasi</p>
         </div>
 
-        <!-- 4. Renita Ramadhany -->
         <div class="kartu-founder-single">
           <div class="avatar-halo-circle">
             <svg viewBox="0 0 100 100" fill="none">
@@ -650,7 +598,6 @@
           <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.4rem;">S1 Sistem Informasi</p>
         </div>
 
-        <!-- 5. Ananda Syakia Musyarofah -->
         <div class="kartu-founder-single">
           <div class="avatar-halo-circle">
             <svg viewBox="0 0 100 100" fill="none">
@@ -667,7 +614,6 @@
           <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.4rem;">S1 Administrasi Rumah Sakit</p>
         </div>
 
-        <!-- 6. Denik Listiana Eka Saputri -->
         <div class="kartu-founder-single">
           <div class="avatar-halo-circle">
             <svg viewBox="0 0 100 100" fill="none">
@@ -684,7 +630,6 @@
           <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.4rem;">S1 Keperawatan</p>
         </div>
 
-        <!-- 7. Happy Natarina Indarto -->
         <div class="kartu-founder-single">
           <div class="avatar-halo-circle">
             <svg viewBox="0 0 100 100" fill="none">
@@ -701,7 +646,6 @@
           <p style="font-size:0.78rem; color:var(--text-muted); margin-top:0.4rem;">S1 Keperawatan</p>
         </div>
 
-        <!-- 8. Aprilisa Arum Sari, S.T., M.Kom. (DPL) -->
         <div class="kartu-founder-single" style="border: 2px solid var(--sage-border); background: var(--bg-cream-card);">
           <div class="avatar-halo-circle" style="background:#ffffff; border-color:var(--pine-deep);">
             <svg viewBox="0 0 100 100" fill="none">
@@ -721,7 +665,6 @@
     </div>
   </main>
 
-  <!-- ================= TAB 6: KONTAK & JEJARING (IMAGE 3 STYLE) ================= -->
   <main id="tab-kontak" class="halaman-tab">
     <div class="profil-header-wrap">
       <h2>Kontak</h2>
@@ -730,7 +673,6 @@
 
     <div class="kontak-container-box">
       <div class="grid-kontak-3">
-        <!-- Kontak Card 1 -->
         <div class="kontak-info-card">
           <div class="ikon-kontak-box">📍</div>
           <h3>Balai Padukuhan Tepus 3</h3>
@@ -742,7 +684,6 @@
           </p>
         </div>
 
-        <!-- Kontak Card 2 -->
         <div class="kontak-info-card">
           <div class="ikon-kontak-box">💬</div>
           <h3>Posko KKNT Kelompok 39</h3>
@@ -755,7 +696,6 @@
           </p>
         </div>
 
-        <!-- Kontak Card 3 -->
         <div class="kontak-info-card">
           <div class="ikon-kontak-box">🏥</div>
           <h3>Fasilitas Rujukan Kesehatan</h3>
@@ -772,10 +712,8 @@
     </div>
   </main>
 
-  <!-- ================= FOOTER 4-KOLOM RESMI (IMAGE 3 RELASI STYLE) ================= -->
   <footer class="footer-relasi-resmi">
     <div class="grid-footer-4">
-      <!-- Kolom 1: Brand & Social -->
       <div class="footer-brand-col">
         <div class="merek" onclick="gantiTab('beranda')">
           <div class="emblem-logo">
@@ -818,7 +756,6 @@
         </div>
       </div>
 
-      <!-- Kolom 2: Program & Layanan -->
       <div class="footer-col-nav">
         <h4>Program & Layanan</h4>
         <ul>
@@ -829,7 +766,6 @@
         </ul>
       </div>
 
-      <!-- Kolom 3: Jejaring Kemitraan -->
       <div class="footer-col-nav">
         <h4>Jejaring Kemitraan</h4>
         <ul>
@@ -840,7 +776,6 @@
         </ul>
       </div>
 
-      <!-- Kolom 4: Hubungi Kami -->
       <div class="footer-col-nav">
         <h4>Hubungi Kami</h4>
         <p style="font-size:0.86rem; color:var(--text-body); line-height:1.6; margin:0 0 0.75rem;">
@@ -853,17 +788,14 @@
       </div>
     </div>
 
-    <!-- Bottom Copyright Bar (Persis Image 3) -->
     <div class="footer-bottom-bar">
       &copy; 2026 STUNT-GUARD Tepus 3. Kelompok 39 KKNT Universitas Duta Bangsa Surakarta. Hak cipta dilindungi.
     </div>
   </footer>
 </div>
 
-<!-- TOAST NOTIFICATION CONTAINER (MODERN FLOATING NOTIFICATIONS) -->
 <div id="wadah-toast" class="wadah-toast" aria-live="polite"></div>
 
-<!-- CUSTOM CONFIRMATION MODAL (PROFESSIONAL DIALOG) -->
 <div id="modal-konfirmasi" class="backdrop-modal" role="dialog" aria-modal="true">
   <div class="kartu-modal">
     <div class="modal-ikon-danger">
@@ -885,7 +817,6 @@
   </div>
 </div>
 
-<!-- SMOOTH SCROLL ENGINE (LENIS MOMENTUM - STANDAR RELASI CONSULTING) -->
 <script src="lenis.min.js"></script>
 <script src="app.js"></script>
 </body>

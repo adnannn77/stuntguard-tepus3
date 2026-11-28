@@ -1,72 +1,58 @@
-/* ==========================================================================
-   STUNT-GUARD TEPUS 3 - High-End Healthcare Consulting Design System
-   Inspirasi Visual: Image 4 (Deep Forest Green, Warm Sand Cream, Ice Blue)
-   + Image 2 (Profil Relasi) & Image 3 (Kontak & Footer)
-   ========================================================================== */
-
 @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@1,600;1,700&display=swap');
 
 :root {
-  /* Image 4 Primary Palette */
-  --pine-deep: #163930;         /* Deep Forest Pine Green */
-  --pine-dark: #122d26;         /* Darker Pine for headers */
-  --pine-surface: #1a4338;      /* Pine surface for hover */
-  --sage-herbal: #4a7567;       /* Muted Herbal Sage */
-  --sage-light: #eef4f1;        /* Sage tint */
+
+  --pine-deep: #163930;
+  --pine-dark: #122d26;
+  --pine-surface: #1a4338;
+  --sage-herbal: #4a7567;
+  --sage-light: #eef4f1;
   --sage-border: #cbdad3;
-  
-  /* Image 4 Warm Neutral Sand & Cream */
-  --bg-cream: #faf7f2;          /* Warm Sand / Cream Oatmeal */
+
+  --bg-cream: #faf7f2;
   --bg-cream-card: #fbf8f3;
-  --bg-surface: #ffffff;        /* Pure White */
-  --border-cream: #e8e2d6;      /* Subtle Sand Border */
+  --bg-surface: #ffffff;
+  --border-cream: #e8e2d6;
   --border-card: #ece6dc;
-  
-  /* Image 4 Soft Ice Blue Block */
-  --ice-blue-bg: #e6eff6;       /* Calming Ice Blue */
+
+  --ice-blue-bg: #e6eff6;
   --ice-blue-border: #d2e3ef;
   --ice-blue-accent: #2c5878;
-  
-  /* Text Colors */
-  --text-dark: #142822;         /* Deep Charcoal Forest */
-  --text-body: #3c5049;         /* Slate Forest Body */
-  --text-muted: #677d75;        /* Sage Muted Text */
+
+  --text-dark: #142822;
+  --text-body: #3c5049;
+  --text-muted: #677d75;
   --text-light: #94a7a0;
-  
-  /* Soft Triage Colors (Gentle Medical) */
-  --normal: #2d7554;            /* Forest Emerald */
+
+  --normal: #2d7554;
   --normal-bg: #edf7f2;
   --normal-border: #c3e4d3;
-  
-  --waspada: #b86b24;           /* Warm Amber */
+
+  --waspada: #b86b24;
   --waspada-bg: #fdf5ea;
   --waspada-border: #f8dab8;
-  
-  --stunted: #ad3e33;           /* Muted Crimson */
+
+  --stunted: #ad3e33;
   --stunted-bg: #fdf1f0;
   --stunted-border: #f8cfcb;
-  
-  /* Radii */
+
   --radius-sm: 8px;
   --radius-md: 14px;
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-pill: 9999px;
   --radius-arch: 140px 140px 24px 24px;
-  
-  /* Shadows */
+
   --shadow-subtle: 0 2px 8px rgba(22, 57, 48, 0.04);
   --shadow-card: 0 8px 24px -4px rgba(22, 57, 48, 0.06), 0 2px 8px -2px rgba(22, 57, 48, 0.03);
   --shadow-hover: 0 16px 36px -4px rgba(22, 57, 48, 0.12), 0 4px 12px -2px rgba(22, 57, 48, 0.04);
   --shadow-deep: 0 24px 48px -8px rgba(18, 45, 38, 0.22);
-  
-  /* Transitions */
+
   --trans-fast: 0.15s ease;
   --trans-smooth: 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   --trans-spring: 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-/* ================= Global Reset & Foundations ================= */
 *, *::before, *::after {
   box-sizing: border-box;
 }
@@ -87,7 +73,6 @@ body {
   overflow-x: hidden;
 }
 
-/* ================= Sticky Header (Image 4 & Relasi Style) ================= */
 .header-utama {
   position: sticky;
   top: 0;
@@ -116,7 +101,6 @@ body {
   gap: 1.5rem;
 }
 
-/* Logo Vektor Medis Deep Pine */
 .merek {
   display: flex;
   align-items: center;
@@ -193,7 +177,6 @@ body {
   margin-top: 0.1rem;
 }
 
-/* Navigasi Relasi Consulting Style */
 .nav-tengah {
   display: flex;
   align-items: center;
@@ -234,7 +217,6 @@ body {
   align-items: center;
 }
 
-/* ================= Tombol Pill Image 4 ================= */
 .tombol-pill {
   padding: 0.68rem 1.45rem;
   border-radius: var(--radius-pill);
@@ -316,7 +298,6 @@ body {
   box-shadow: 0 4px 12px rgba(173, 62, 51, 0.3);
 }
 
-/* ================= Kontainer Konten ================= */
 .kerangka {
   width: 100%;
   max-width: 1200px;
@@ -324,7 +305,6 @@ body {
   padding: 1.5rem 1.5rem 5rem;
 }
 
-/* Status Koneksi Subtle Minimalist */
 .badge-status-koneksi {
   display: inline-flex;
   align-items: center;
@@ -347,7 +327,6 @@ body {
   background: var(--normal);
 }
 
-/* ================= SMOOTH SCROLL (LENIS MOMENTUM ENGINE) ================= */
 html.lenis, html.lenis body {
   height: auto;
 }
@@ -364,7 +343,6 @@ html.lenis, html.lenis body {
   pointer-events: none;
 }
 
-/* ================= TAB SYSTEM & TRANSISI (RELASI CONSULTING CALIBER) ================= */
 .halaman-tab {
   display: none;
 }
@@ -385,9 +363,6 @@ html.lenis, html.lenis body {
   }
 }
 
-/* ================= TAB 1: BERANDA (IMAGE 4 STYLE BLOCKS) ================= */
-
-/* Block 1: Hero Section (Warm Sand Cream Block) */
 .hero-block-cream {
   background: #ffffff;
   border: 1px solid var(--border-cream);
@@ -458,7 +433,6 @@ html.lenis, html.lenis body {
   gap: 1rem;
 }
 
-/* Frame Gambar Arched/Oval (Image 4 Style) */
 .frame-visual-arch {
   display: flex;
   justify-content: center;
@@ -514,7 +488,6 @@ html.lenis, html.lenis body {
   color: var(--text-muted);
 }
 
-/* Block 2: Deep Forest Green Section (Image 4 Middle Block) */
 .seksi-deep-pine {
   background: var(--pine-deep);
   border-radius: var(--radius-xl);
@@ -555,7 +528,6 @@ html.lenis, html.lenis body {
   margin: 0;
 }
 
-/* 4 Kartu Krem di dalam Deep Pine Block */
 .grid-kartu-pine-4 {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -630,7 +602,6 @@ html.lenis, html.lenis body {
   margin: 0;
 }
 
-/* Block 3: Soft Ice Blue Section (Image 4 Bottom Block) */
 .seksi-ice-blue {
   background: var(--ice-blue-bg);
   border: 1px solid var(--ice-blue-border);
@@ -700,7 +671,6 @@ html.lenis, html.lenis body {
   font-weight: 800;
 }
 
-/* Frame Gambar Oval Horizontal (Image 4 Style) */
 .frame-oval-horizontal {
   display: flex;
   justify-content: center;
@@ -723,7 +693,6 @@ html.lenis, html.lenis body {
   object-fit: cover;
 }
 
-/* ================= TAB 2: SKRINING BALITA & SERTIFIKAT ================= */
 .tata-skrining-grid {
   display: grid;
   grid-template-columns: 1.08fr 0.92fr;
@@ -825,7 +794,6 @@ html.lenis, html.lenis body {
   gap: 1rem;
 }
 
-/* Segmen Gender */
 .grup-segmen-gender {
   display: grid;
   grid-template-columns: 1fr 1fr;
@@ -856,7 +824,6 @@ html.lenis, html.lenis body {
   box-shadow: 0 4px 10px rgba(22, 57, 48, 0.25);
 }
 
-/* Slider Usia */
 .slider-sync-header {
   display: flex;
   justify-content: space-between;
@@ -883,7 +850,6 @@ html.lenis, html.lenis body {
   border-radius: 3px;
 }
 
-/* Checkbox Faktor Perinatal */
 .kotak-centang-grup {
   display: flex;
   flex-direction: column;
@@ -912,7 +878,6 @@ html.lenis, html.lenis body {
   cursor: pointer;
 }
 
-/* Sisi Kanan: Kartu Laporan Sertifikat Medis */
 .area-sertifikat-skrining {
   position: sticky;
   top: 5.5rem;
@@ -983,7 +948,6 @@ html.lenis, html.lenis body {
   border: 1px solid var(--stunted-border);
 }
 
-/* 3 Metrik Hasil Pengukuran */
 .grid-tiga-metrik {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1024,7 +988,6 @@ html.lenis, html.lenis body {
   font-weight: 600;
 }
 
-/* Narasi Klinis */
 .kotak-narasi-klinis {
   background: #fdfcf9;
   border: 1px solid var(--border-cream);
@@ -1049,7 +1012,6 @@ html.lenis, html.lenis body {
   color: var(--text-body);
 }
 
-/* Asuhan Posyandu */
 .kotak-asuhan-posyandu {
   background: var(--sage-light);
   border: 1px solid var(--sage-border);
@@ -1079,7 +1041,6 @@ html.lenis, html.lenis body {
   margin-bottom: 0.35rem;
 }
 
-/* ================= TAB 3: DATA REKAP POSYANDU ================= */
 .header-bagian-modul {
   display: flex;
   justify-content: space-between;
@@ -1208,7 +1169,6 @@ tr:hover td {
 .badge-status-tabel.Waspada { background: var(--waspada-bg); color: var(--waspada); }
 .badge-status-tabel.Stunted { background: var(--stunted-bg); color: var(--stunted); }
 
-/* ================= TAB 4: PANDUAN GIZI PMT ================= */
 .grid-resep-3 {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -1288,7 +1248,6 @@ tr:hover td {
   border-left: 3px solid var(--pine-deep);
 }
 
-/* ================= TAB 5: PROFIL (IMAGE 2 STYLE) ================= */
 .profil-header-wrap {
   margin-bottom: 2rem;
 }
@@ -1306,7 +1265,6 @@ tr:hover td {
   margin: 0;
 }
 
-/* Big Banner Card: "Apa itu STUNT-GUARD Tepus 3?" (Image 2 Banner) */
 .banner-apa-itu-stuntguard {
   background: linear-gradient(135deg, var(--pine-deep) 0%, #1c4a3e 100%);
   border-radius: var(--radius-xl);
@@ -1347,7 +1305,6 @@ tr:hover td {
   margin-bottom: 0;
 }
 
-/* Cursive / Script Title "Our Team" (Image 2 Script Style) */
 .seksi-founders-wrap {
   text-align: center;
   margin-bottom: 3rem;
@@ -1368,7 +1325,6 @@ tr:hover td {
   margin: 0 auto 2.5rem;
 }
 
-/* Avatar Cards Grid (Image 2 Style) */
 .grid-founders-avatars {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -1444,7 +1400,6 @@ tr:hover td {
   text-transform: uppercase;
 }
 
-/* ================= TAB 6: KONTAK & JEJARING (IMAGE 3 STYLE) ================= */
 .kontak-container-box {
   background: #ffffff;
   border: 1px solid var(--border-cream);
@@ -1492,7 +1447,6 @@ tr:hover td {
   margin: 0 0 1rem;
 }
 
-/* ================= FOOTER 4-KOLOM (IMAGE 3 RELASI STYLE) ================= */
 .footer-relasi-resmi {
   margin-top: 5rem;
   padding-top: 3.5rem;
@@ -1524,7 +1478,7 @@ tr:hover td {
   width: 40px;
   height: 40px;
   border-radius: 50%;
-  background: var(--pine-deep); /* #163930 - Warna Dasar Deep Forest Pine Web */
+  background: var(--pine-deep);
   border: none;
   display: flex;
   align-items: center;
@@ -1536,7 +1490,7 @@ tr:hover td {
 }
 
 .social-pill-btn:hover {
-  background: var(--pine-surface); /* #1a4338 */
+  background: var(--pine-surface);
   color: #ffffff;
   transform: translateY(-2px);
   box-shadow: 0 6px 16px rgba(22, 57, 48, 0.32);
@@ -1578,7 +1532,6 @@ tr:hover td {
   font-size: 0.84rem;
 }
 
-/* ================= RESPONSIVITAS MULTI-DEVICE ================= */
 @media (max-width: 1024px) {
   .hero-block-cream {
     grid-template-columns: 1fr;
@@ -1676,7 +1629,6 @@ tr:hover td {
   }
 }
 
-/* Placeholder Skrining Sebelum Diperiksa */
 .kartu-placeholder-skrining {
   background: #ffffff;
   border: 2px dashed var(--border-cream);
@@ -1719,7 +1671,6 @@ tr:hover td {
   margin: 0;
 }
 
-/* Animasi Muncul Lembar Hasil */
 .kartu-sertifikat-medis.muncul {
   animation: sertifikatReveal 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
@@ -1735,7 +1686,6 @@ tr:hover td {
   }
 }
 
-/* ================= TOAST NOTIFICATION SYSTEM ================= */
 .wadah-toast {
   position: fixed;
   top: 1.5rem;
@@ -1861,7 +1811,6 @@ tr:hover td {
   color: var(--pine-deep);
 }
 
-/* ================= MODAL KONFIRMASI PROFESIONAL ================= */
 .backdrop-modal {
   position: fixed;
   inset: 0;
@@ -1932,7 +1881,6 @@ tr:hover td {
   justify-content: center;
 }
 
-/* ================= CETAK / PRINT STYLESHEET ================= */
 @media print {
   body {
     background: #ffffff !important;

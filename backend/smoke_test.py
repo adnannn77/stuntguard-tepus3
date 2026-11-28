@@ -44,9 +44,9 @@ def test_predict_stunted():
         "rt_wilayah": "RT 03",
         "usia_bulan": 36,
         "gender": "L",
-        "tinggi_cm": 83.0, # Sangat pendek untuk usia 3 tahun
+        "tinggi_cm": 83.0,
         "berat_kg": 9.5,
-        "lila_cm": 11.0, # LiLA merah
+        "lila_cm": 11.0,
         "sumber_air": "Sumur Karst Kapur",
         "riwayat_bblr": True,
         "asi_eksklusif": False,
@@ -59,13 +59,11 @@ def test_predict_stunted():
     print(f"[PASS] POST /api/predict (Stunted Alert) -> Z-Score: {data['zscore_tb']} SD, Status: {data['status_risiko']}")
 
 def test_list_and_crud_balita():
-    # 1. Cek list awal (bersih)
     res = client.get("/api/balita")
     assert res.status_code == 200
     initial_count = len(res.json())
     print(f"[PASS] GET /api/balita -> Total awal di database: {initial_count}")
 
-    # 2. Test Simpan Balita Baru beserta Nama Ibu
     new_balita = {
         "nama_balita": "Florian Wirtz",
         "nama_ibu": "Ibu Samantha",
@@ -87,7 +85,6 @@ def test_list_and_crud_balita():
     new_id = created_data["id"]
     print(f"[PASS] POST /api/balita -> Berhasil simpan {created_data['nama_balita']} (Ibu: {created_data['nama_ibu']}) ID: {new_id}")
 
-    # 3. Verifikasi di GET /api/balita
     fetch_res = client.get("/api/balita")
     records = fetch_res.json()
     saved_record = next((r for r in records if r["id"] == new_id), None)
@@ -95,7 +92,6 @@ def test_list_and_crud_balita():
     assert saved_record["nama_ibu"] == "Ibu Samantha"
     print(f"[PASS] GET /api/balita verifikasi -> Record ditemukan dengan Ibu: {saved_record['nama_ibu']}")
 
-    # 4. Bersihkan kembali data uji agar database tetap bersih 0 records
     del_res = client.delete(f"/api/balita/{new_id}")
     assert del_res.status_code == 200
     print(f"[PASS] DELETE /api/balita/{new_id} -> Data uji berhasil dibersihkan kembali.")

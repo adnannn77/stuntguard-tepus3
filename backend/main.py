@@ -29,7 +29,6 @@ from fastapi.staticfiles import StaticFiles
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
-# Inisialisasi Path Artefak & Database SQLite
 import os
 import shutil
 
@@ -40,7 +39,6 @@ MODEL_PATH = ARTIFACTS_DIR / "decision_tree_stunting.pkl"
 META_PATH = ARTIFACTS_DIR / "feature_meta.json"
 FRONTEND_DIR = BASE_DIR.parent / "frontend"
 
-# Deteksi Serverless Vercel: /tmp adalah satu-satunya direktori dengan izin tulis
 IS_VERCEL = "VERCEL" in os.environ
 if IS_VERCEL:
     TMP_DIR = Path("/tmp")
@@ -60,7 +58,6 @@ FEATURE_COLS = [
     "air_karst_kapur", "jamban_sehat"
 ]
 
-# Standar WHO Anthro & Permenkes No. 2 Tahun 2020 (Piecewise Reference)
 WHO_AGE_MONTHS = np.array([0, 6, 12, 24, 36, 48, 60], dtype=float)
 WHO_BOYS_MEDIAN = np.array([49.9, 67.6, 75.7, 87.8, 96.1, 103.3, 110.0], dtype=float)
 WHO_BOYS_SD     = np.array([1.89, 2.35, 2.65, 3.25, 3.65,  4.05,  4.45], dtype=float)
@@ -110,7 +107,6 @@ def get_db():
     conn.row_factory = sqlite3.Row
     return conn
 
-# Jalankan inisialisasi database SQLite
 init_sqlite_db()
 
 app = FastAPI(
@@ -119,7 +115,6 @@ app = FastAPI(
     version="1.0.0"
 )
 
-# Konfigurasi CORS agar frontend dapat mengakses API secara lokal dan publik
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -128,7 +123,6 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# Pemuatan Model Terlatih (Artefak Data Mining)
 try:
     model_stunting = joblib.load(MODEL_PATH)
     with open(META_PATH, "r", encoding="utf-8") as f:
@@ -138,8 +132,6 @@ except Exception as e:
     print(f"[WARN] Gagal memuat model (.pkl). Sistem akan menggunakan Fallback Engine WHO: {e}")
     model_stunting = None
     model_meta = {}
-
-# --- SCHEMA PYDANTIC ---
 
 class BalitaInput(BaseModel):
     nama_balita: str = Field(..., example="Muhammad Rizki")
@@ -173,14 +165,11 @@ class PredictionResponse(BaseModel):
     interpretasi_klinis: Optional[str] = None
     rekomendasi: List[str]
 
-# --- HELPER FUNCTIONS ---
-
 def hitung_antropometri_who(usia: int, gender: str, tinggi: float, lila: float):
     """Kalkulasi Z-score TB/U standar WHO Anthro & Permenkes No. 2 Th 2020."""
     med_h, sd_h = get_who_median_sd(usia, gender)
     z_tb = (tinggi - med_h) / sd_h
     
-    # Kategori Klinis WHO
     if z_tb < -3.0:
         kat_tb = "Sangat Pendek (Severely Stunted)"
     elif z_tb < -2.0:
@@ -190,7 +179,6 @@ def hitung_antropometri_who(usia: int, gender: str, tinggi: float, lila: float):
     else:
         kat_tb = "Tinggi"
         
-    # Kategori LiLA Balita
     if lila < 11.5:
         kat_lila = "Merah (Gizi Buruk / Wasting Akut)"
     elif lila < 12.5:
@@ -207,7 +195,6 @@ def run_decision_tree_engine(inp: BalitaInput):
     )
     
     pred_class = None
-    # 1. Gunakan Model Machine Learning jika tersedia
     if model_stunting is not None:
         try:
             feat_df = pd.DataFrame([{
@@ -226,7 +213,6 @@ def run_decision_tree_engine(inp: BalitaInput):
             print(f"[WARN] Error prediksi model: {e}")
             pred_class = None
             
-    # 2. Aturan Pohon Keputusan Transparan (C4.5 Rules Permenkes 2/2020)
     rekomendasi = []
     interpretasi = ""
     if z_tb < -2.0 or (z_tb < -1.8 and inp.lila_cm < 11.5) or pred_class == "Risiko Tinggi (Stunted)":
@@ -271,8 +257,6 @@ def run_decision_tree_engine(inp: BalitaInput):
         "rekomendasi": rekomendasi
     }
 
-# --- ROUTES & ENDPOINTS ---
-
 @app.get("/", tags=["Info"])
 def root_info(request: Request):
     """
@@ -308,7 +292,6 @@ def serve_root_css():
 def serve_root_js():
     return FileResponse(FRONTEND_DIR / "app.js")
 
-# Mount assets lokal
 assets_dir = FRONTEND_DIR / "assets"
 if assets_dir.exists():
     app.mount("/assets", StaticFiles(directory=assets_dir), name="assets")
@@ -454,7 +437,6 @@ def export_csv_data():
         headers={"Content-Disposition": "attachment; filename=Rekap_Balita_Posyandu_Tepus3.csv"}
     )
 
-# Static UI Serving (Memungkinkan sistem di-host satu pintu tanpa server terpisah)
 if FRONTEND_DIR.exists():
     app.mount("/static", StaticFiles(directory=FRONTEND_DIR), name="static")
 

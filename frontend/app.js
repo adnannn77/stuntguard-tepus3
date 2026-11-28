@@ -1,19 +1,8 @@
-/**
- * STUNT-GUARD TEPUS 3 - Frontend Application Logic
- * Layanan Konsultasi & Skrining Balita Posyandu Padukuhan Tepus 3
- * Standar: Permenkes No. 2/2020 & WHO Child Growth Standards
- * Kelompok 39 Tim 1 KKNT UDB 2026
- */
-
-// ==========================================
-// INISIALISASI LENIS SMOOTH SCROLL (INERTIA MOMENTUM)
-// Terinspirasi dari dinamika visual Relasi Consulting
-// ==========================================
 let lenisInstance = null;
 if (typeof Lenis !== "undefined") {
   lenisInstance = new Lenis({
     duration: 1.2,
-    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)), // Exponential decay curve
+    easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
     orientation: 'vertical',
     gestureOrientation: 'vertical',
     smoothWheel: true,
@@ -30,12 +19,8 @@ if (typeof Lenis !== "undefined") {
   window.lenis = lenisInstance;
 }
 
-// Auto-detect API Base URL:
-// - Hosting Vercel / server web: gunakan relative path ""
-// - Localhost file:/// fallback: "http://localhost:8000"
 const API_BASE_URL = window.location.protocol.startsWith("http") ? "" : "http://localhost:8000";
 
-// WHO Piecewise Reference Standard (WHO Anthro 2006)
 const WHO_CURVES = {
   months: [0, 6, 12, 24, 36, 48, 60],
   boys: {
@@ -48,7 +33,6 @@ const WHO_CURVES = {
   }
 };
 
-// State Pangkalan Data Posyandu (Dimulai Bersih / Tanpa Data Dummy)
 let appState = {
   isBackendConnected: false,
   balitaData: [],
@@ -57,7 +41,6 @@ let appState = {
   searchQuery: ""
 };
 
-// Interpolasi Linier Piecewise
 function interpolate(x, xArr, yArr) {
   if (x <= xArr[0]) return yArr[0];
   if (x >= xArr[xArr.length - 1]) return yArr[yArr.length - 1];
@@ -70,7 +53,6 @@ function interpolate(x, xArr, yArr) {
   return yArr[0];
 }
 
-// Fallback Mesin Inferensi Standar Baku WHO Anthro
 function hitungWHOFallback(usia, gender, tinggi, lila, bblr, asi, karst) {
   const curve = (gender === "L") ? WHO_CURVES.boys : WHO_CURVES.girls;
   const med_h = interpolate(usia, WHO_CURVES.months, curve.median);
@@ -124,7 +106,6 @@ function hitungWHOFallback(usia, gender, tinggi, lila, bblr, asi, karst) {
   };
 }
 
-// Navigasi Tab Layanan
 function gantiTab(tabId) {
   document.querySelectorAll(".halaman-tab").forEach(el => el.classList.remove("aktif"));
   document.querySelectorAll(".nav-link").forEach(btn => btn.classList.remove("aktif"));
@@ -151,10 +132,8 @@ function gantiTab(tabId) {
   }
 }
 
-// State Flag Sertifikat
 let isCertificateRevealed = false;
 
-// Pilih Gender Balita
 let selectedGender = "L";
 function setGender(g) {
   selectedGender = g;
@@ -167,7 +146,6 @@ function setGender(g) {
   }
 }
 
-// Sinkronisasi Usia Slider & Input
 function syncUsia(val) {
   const inUsia = document.getElementById("in-usia");
   const rngUsia = document.getElementById("range-usia");
@@ -181,7 +159,6 @@ function syncUsia(val) {
   }
 }
 
-// ================= SISTEM NOTIFIKASI TOAST PROFESIONAL =================
 function tampilkanToast(judul, pesan, tipe = "sukses") {
   const container = document.getElementById("wadah-toast");
   if (!container) return;
@@ -217,7 +194,6 @@ function tampilkanToast(judul, pesan, tipe = "sukses") {
   }, 4000);
 }
 
-// ================= MODAL KONFIRMASI HAPUS PROFESIONAL =================
 let pendingHapusId = null;
 let pendingHapusNama = "";
 
@@ -273,7 +249,6 @@ function hapusBalita(id) {
   bukaModalKonfirmasiHapus(id, nama);
 }
 
-// Tombol Periksa Status Gizi Diklik (Menerbitkan Lembar Hasil)
 async function tombolPeriksaDiklik() {
   const elNama = document.getElementById("in-nama-balita");
   const nama = elNama ? elNama.value.trim() : "";
@@ -309,7 +284,6 @@ async function tombolPeriksaDiklik() {
   }
 }
 
-// Eksekusi Prediksi & Skrining Real-Time
 async function eksekusiPrediksiLive() {
   const elNama = document.getElementById("in-nama-balita");
   const elIbu = document.getElementById("in-nama-ibu");
@@ -376,7 +350,6 @@ async function eksekusiPrediksiLive() {
       ...fb
     };
   } else {
-    // Pastikan identitas nama balita & ibu selalu terjaga penuh
     resData.nama_balita = nama;
     resData.nama_ibu = ibu;
     resData.rt_wilayah = rt;
@@ -387,7 +360,6 @@ async function eksekusiPrediksiLive() {
     resData.lila_cm = lila;
   }
 
-  // Perbarui UI Lembar Hasil Skrining
   const badgeEl = document.getElementById("badge-hasil-risiko");
   const katRisiko = resData.status_risiko;
   if (badgeEl) {
@@ -423,7 +395,6 @@ async function eksekusiPrediksiLive() {
     elRiskScore.style.color = warna;
   }
 
-  // Interpretasi Klinis Bahasa Medis Manusia yang Menenangkan
   const elInterpretasi = document.getElementById("res-interpretasi");
   if (elInterpretasi) {
     elInterpretasi.innerText = resData.interpretasi_klinis || 
@@ -434,7 +405,6 @@ async function eksekusiPrediksiLive() {
           : "Pertumbuhan fisik balita berada di bawah ambang batas standar baku WHO (Z-score < -2.0 SD) atau terindikasi malnutrisi akut berdasarkan lingkar lengan atas. Balita memerlukan evaluasi klinis segera oleh Bidan Desa / Puskesmas dan intervensi gizi terpadu."));
   }
 
-  // Rencana Asuhan & Rekomendasi
   const listRekom = document.getElementById("list-rekomendasi");
   if (listRekom && resData.rekomendasi) {
     listRekom.innerHTML = "";
@@ -448,7 +418,6 @@ async function eksekusiPrediksiLive() {
   return resData;
 }
 
-// Simpan Data Baru ke Rekapitulasi
 async function simpanHasilKeRekap() {
   const elNama = document.getElementById("in-nama-balita");
   const elIbu = document.getElementById("in-nama-ibu");
@@ -461,7 +430,6 @@ async function simpanHasilKeRekap() {
     return;
   }
 
-  // Jika sertifikat belum terbit, terbitkan terlebih dahulu
   isCertificateRevealed = true;
   const placeholder = document.getElementById("placeholder-skrining");
   const cert = document.getElementById("lembar-laporan-cetak");
@@ -495,7 +463,6 @@ async function simpanHasilKeRekap() {
     }
   }
 
-  // Simpan Lokal
   const newId = Math.max(...appState.balitaData.map(b => b.id), 0) + 1;
   const localRecord = {
     id: newId,
@@ -510,7 +477,6 @@ async function simpanHasilKeRekap() {
   resetFormSkrining();
 }
 
-// Reset Formulir Skrining ke Kondisi Awal Bersih
 function resetFormSkrining() {
   const elNama = document.getElementById("in-nama-balita");
   const elIbu = document.getElementById("in-nama-ibu");
@@ -525,29 +491,22 @@ function resetFormSkrining() {
   const placeholder = document.getElementById("placeholder-skrining");
   const cert = document.getElementById("lembar-laporan-cetak");
 
-  // Kosongkan identitas
   if (elNama) elNama.value = "";
   if (elIbu) elIbu.value = "";
   if (elRT) elRT.value = "RT 02";
 
-  // Reset gender ke default Laki-laki
   setGender("L");
-
-  // Reset usia ke 24 bulan
   syncUsia(24);
 
-  // Reset nilai antropometri ke baseline standar
   if (elTinggi) elTinggi.value = "88.0";
   if (elBerat) elBerat.value = "12.0";
   if (elLila) elLila.value = "14.5";
   if (elAir) elAir.value = "PAM Desa";
 
-  // Reset faktor sanitasi & pola asuh
   if (elBblr) elBblr.checked = false;
   if (elAsi) elAsi.checked = true;
   if (elJamban) elJamban.checked = true;
 
-  // Kembalikan lembar hasil skrining ke mode placeholder
   isCertificateRevealed = false;
   if (cert) {
     cert.style.display = "none";
@@ -557,7 +516,6 @@ function resetFormSkrining() {
     placeholder.style.display = "block";
   }
 
-  // Gulir halus kembali ke awal form & fokus ke input nama balita
   if (window.lenis) {
     window.lenis.scrollTo('#in-nama-balita', { offset: -140, duration: 0.6 });
   } else {
@@ -568,30 +526,25 @@ function resetFormSkrining() {
   }, 350);
 }
 
-// Reset Formulir Skrining secara Manual oleh Kader
 function resetFormSkriningManual() {
   resetFormSkrining();
   tampilkanToast("Formulir Direset", "Formulir pengukuran telah dikosongkan dan siap untuk balita berikutnya.", "peringatan");
 }
 
-// Render Tabel Balita
 function renderTabelBalita() {
   const tbody = document.getElementById("tbody-balita");
   if (!tbody) return;
 
   let filtered = [...appState.balitaData];
 
-  // Filter RT
   if (appState.filterRT !== "ALL") {
     filtered = filtered.filter(b => b.rt_wilayah === appState.filterRT);
   }
 
-  // Filter Status
   if (appState.filterStatus !== "ALL") {
     filtered = filtered.filter(b => b.status_risiko.includes(appState.filterStatus));
   }
 
-  // Filter Search
   if (appState.searchQuery) {
     const q = appState.searchQuery.toLowerCase();
     filtered = filtered.filter(b => 
@@ -631,7 +584,6 @@ function renderTabelBalita() {
   });
 }
 
-// Update KPI Cards di Modul Data Posyandu
 function updateKPICards() {
   const total = appState.balitaData.length;
   const normal = appState.balitaData.filter(b => b.status_risiko.includes("Normal")).length;
@@ -649,7 +601,6 @@ function updateKPICards() {
   if (kpiStunt) kpiStunt.innerText = stunted;
 }
 
-// Render Analisis Distribusi Balita per RT Padukuhan Tepus 3
 function renderAnalisisWilayah() {
   const container = document.getElementById("wadah-chart-rt");
   if (!container) return;
@@ -682,7 +633,6 @@ function renderAnalisisWilayah() {
   });
 }
 
-// Ekspor Data Rekapitulasi ke File CSV
 function eksporCSV() {
   if (appState.isBackendConnected) {
     window.location.href = `${API_BASE_URL}/api/export-csv`;
@@ -704,12 +654,10 @@ function eksporCSV() {
   document.body.removeChild(link);
 }
 
-// Cetak Lembar Hasil Skrining Klinis (Cetak / Simpan PDF)
 function cetakLembarHasil() {
   window.print();
 }
 
-// Cek Status Koneksi Backend
 async function cekKoneksiBackend() {
   const badgeKoneksi = document.getElementById("badge-koneksi-api");
   try {
@@ -732,7 +680,6 @@ async function cekKoneksiBackend() {
       return;
     }
   } catch (e) {
-    // Offline
   }
 
   appState.isBackendConnected = false;
@@ -744,14 +691,12 @@ async function cekKoneksiBackend() {
   }
 }
 
-// Inisialisasi saat Halaman Dimuat
 document.addEventListener("DOMContentLoaded", () => {
   cekKoneksiBackend();
   renderTabelBalita();
   updateKPICards();
   renderAnalisisWilayah();
 
-  // Dynamic Header Elevation on Scroll (Relasi Consulting Style)
   const mainHeader = document.getElementById("main-header");
   const handleScrollElevation = (scrollY) => {
     if (mainHeader) {
@@ -769,7 +714,6 @@ document.addEventListener("DOMContentLoaded", () => {
     window.addEventListener("scroll", () => handleScrollElevation(window.scrollY), { passive: true });
   }
 
-  // Event Listeners Form Pengukuran (Live Calculation hanya jika hasil sudah terbit)
   const liveInputs = [
     "in-tinggi", "in-berat", "in-lila", "in-air", "in-bblr", "in-asi", "in-jamban"
   ];
@@ -784,7 +728,6 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 
-  // Filter Listeners
   const selRT = document.getElementById("filter-rt");
   if (selRT) {
     selRT.addEventListener("change", (e) => {
